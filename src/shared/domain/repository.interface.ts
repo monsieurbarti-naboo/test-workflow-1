@@ -13,6 +13,7 @@ export interface Paginated<T> {
 
 export interface Repository<Entity> {
   insert(entity: Entity | Entity[]): Promise<void>;
+  save(entity: Entity): Promise<void>;
   findOneById(id: string): Promise<Entity | null>;
   findAll(): Promise<Entity[]>;
   findAllPaginated(params: PaginatedQueryParams): Promise<Paginated<Entity>>;
