@@ -27,7 +27,7 @@ describe('HealthResolver', () => {
     expect(result.timestamp).toBeDefined();
   });
 
-  it('should return degraded status when DB is disconnected', async () => {
+  it('should return error status when DB is disconnected', async () => {
     mockConnection.readyState = 0;
     const result = await resolver.health();
     expect(result.status).toBe('error');

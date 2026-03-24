@@ -16,7 +16,7 @@ export class AppConfigModule {
             .map((i) => `  - ${i.path.join('.')}: ${i.message}`)
             .join('\n'),
       );
-      process.exit(1);
+      throw new Error('Invalid environment configuration:\n' + result.error.issues.map(i => '  - ' + i.path.join('.') + ': ' + i.message).join('\n'));
     }
 
     return {
