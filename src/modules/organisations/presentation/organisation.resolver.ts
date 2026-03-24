@@ -68,8 +68,12 @@ export class OrganisationResolver {
 
   @Query(() => [OrganisationOutput], { name: 'organisations' })
   async listOrganisations(): Promise<OrganisationOutput[]> {
-    const docs = await this.queryBus.execute(new ListOrganisationsQuery());
-    return docs.map((doc: any) => this.docToOutput(doc));
+    try {
+      const docs = await this.queryBus.execute(new ListOrganisationsQuery());
+      return docs.map((doc: any) => this.docToOutput(doc));
+    } catch (error) {
+      this.handleError(error);
+    }
   }
 
   private toOutput(org: any): OrganisationOutput {
@@ -96,6 +100,9 @@ export class OrganisationResolver {
   private handleError(error: unknown): never {
     if (error instanceof ExceptionBase) {
       throw new GraphQLError(error.message, { extensions: { code: error.code } });
+    }
+    if (error instanceof Error) {
+      throw new GraphQLError(error.message, { extensions: { code: 'VALIDATION_ERROR' } });
     }
     throw error;
   }
