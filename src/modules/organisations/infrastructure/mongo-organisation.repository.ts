@@ -34,7 +34,7 @@ export class MongoOrganisationRepository implements OrganisationRepository {
       const result = await this.model.findOneAndUpdate(
         { _id: entity.id },
         { $set: { name: doc.name, slug: doc.slug } },
-        { new: true },
+        { new: true, timestamps: true },
       );
       if (!result) {
         throw new OrganisationNotFoundError(entity.id);
