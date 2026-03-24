@@ -24,10 +24,12 @@ import { RegistrationsModule } from '@modules/registrations';
         autoSchemaFile: true,
         playground: config.get('NODE_ENV') !== 'production',
         context: ({ req }: { req: unknown }) => ({ req }),
-        formatError: (err: GraphQLFormattedError) => ({
-          message: err.message,
-          code: err.extensions?.code,
-        }),
+        formatError: (formattedError: GraphQLFormattedError) => {
+          if (process.env.NODE_ENV === 'production') {
+            delete formattedError.extensions?.stacktrace;
+          }
+          return formattedError;
+        },
       }),
       inject: [AppConfigService],
     }),
