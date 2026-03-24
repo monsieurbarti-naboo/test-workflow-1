@@ -23,6 +23,14 @@ export abstract class Entity<Props> {
   get createdAt(): Date { return this._createdAt; }
   get updatedAt(): Date { return this._updatedAt; }
 
+  protected markUpdated(): void {
+    this._updatedAt = new Date();
+  }
+
+  protected setProp<K extends keyof Props>(key: K, value: Props[K]): void {
+    (this.props as Props)[key] = value;
+  }
+
   getProps(): Readonly<Props & BaseEntityProps> {
     return Object.freeze({
       ...this.props,

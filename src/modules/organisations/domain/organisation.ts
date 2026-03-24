@@ -33,14 +33,14 @@ export class Organisation extends Entity<OrganisationProps> {
   }
 
   updateName(name: string): void {
-    (this.props as OrganisationProps).name = name;
+    this.setProp('name', name);
     this.validate();
-    (this as any)._updatedAt = new Date();
+    this.markUpdated();
   }
 
   updateSlug(slug: string): void {
-    (this.props as OrganisationProps).slug = slug;
+    this.setProp('slug', slug);
     this.validate();
-    (this as any)._updatedAt = new Date();
+    this.markUpdated();
   }
 }
