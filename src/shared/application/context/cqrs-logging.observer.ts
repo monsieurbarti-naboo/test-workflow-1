@@ -29,6 +29,7 @@ export class CqrsLoggingObserver implements OnModuleDestroy {
           type: 'command',
           name: command.constructor.name,
           correlationId: AppRequestContext.getCorrelationId(),
+          params: { ...command },
         });
       }),
     );
@@ -39,6 +40,7 @@ export class CqrsLoggingObserver implements OnModuleDestroy {
           type: 'query',
           name: query.constructor.name,
           correlationId: AppRequestContext.getCorrelationId(),
+          params: { ...query },
         });
       }),
     );
@@ -49,6 +51,7 @@ export class CqrsLoggingObserver implements OnModuleDestroy {
           type: 'event',
           name: event.constructor.name,
           correlationId: AppRequestContext.getCorrelationId(),
+          params: { ...event },
         });
       }),
     );
