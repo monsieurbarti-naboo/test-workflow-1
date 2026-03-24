@@ -27,6 +27,13 @@ export class InMemoryOrganisationRepository implements OrganisationRepository {
     if (!this.store.has(entity.id)) {
       throw new OrganisationNotFoundError(entity.id);
     }
+    const slug = entity.getProps().slug;
+    const slugConflict = [...this.store.values()].some(
+      (stored) => stored.getProps().slug === slug && stored.id !== entity.id,
+    );
+    if (slugConflict) {
+      throw new OrganisationAlreadyExistsError(slug);
+    }
     this.store.set(entity.id, entity);
   }
 

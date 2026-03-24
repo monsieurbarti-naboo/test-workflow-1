@@ -53,6 +53,15 @@ describe('InMemoryOrganisationRepository', () => {
     await expect(repo.insert(org2)).rejects.toThrow(OrganisationAlreadyExistsError);
   });
 
+  it('save with duplicate slug throws OrganisationAlreadyExistsError', async () => {
+    const org1 = OrganisationBuilder.create().withSlug('taken').withId('id-1').build();
+    const org2 = OrganisationBuilder.create().withSlug('other').withId('id-2').build();
+    await repo.insert(org1);
+    await repo.insert(org2);
+    org2.updateSlug('taken');
+    await expect(repo.save(org2)).rejects.toThrow(OrganisationAlreadyExistsError);
+  });
+
   it('findAll returns all entities', async () => {
     const org1 = OrganisationBuilder.create().withSlug('one').withId('id-1').build();
     const org2 = OrganisationBuilder.create().withSlug('two').withId('id-2').build();

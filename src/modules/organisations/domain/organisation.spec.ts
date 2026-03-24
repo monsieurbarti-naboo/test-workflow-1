@@ -43,4 +43,20 @@ describe('Organisation', () => {
     org.updateSlug('new-slug');
     expect(org.getProps().slug).toBe('new-slug');
   });
+
+  it('updates updatedAt on name mutation', async () => {
+    const org = Organisation.create({ name: 'Test', slug: 'test' });
+    const before = org.updatedAt;
+    await new Promise((r) => setTimeout(r, 5));
+    org.updateName('New Name');
+    expect(org.updatedAt.getTime()).toBeGreaterThan(before.getTime());
+  });
+
+  it('updates updatedAt on slug mutation', async () => {
+    const org = Organisation.create({ name: 'Test', slug: 'test' });
+    const before = org.updatedAt;
+    await new Promise((r) => setTimeout(r, 5));
+    org.updateSlug('new-slug');
+    expect(org.updatedAt.getTime()).toBeGreaterThan(before.getTime());
+  });
 });

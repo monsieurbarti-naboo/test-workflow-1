@@ -64,6 +64,15 @@ describe('MongoOrganisationRepository', () => {
     await expect(repo.save(org)).rejects.toThrow(OrganisationNotFoundError);
   });
 
+  it('save with duplicate slug throws OrganisationAlreadyExistsError', async () => {
+    const org1 = OrganisationBuilder.create().withSlug('taken').withId('550e8400-e29b-41d4-a716-446655440003').build();
+    const org2 = OrganisationBuilder.create().withSlug('other').withId('550e8400-e29b-41d4-a716-446655440004').build();
+    await repo.insert(org1);
+    await repo.insert(org2);
+    org2.updateSlug('taken');
+    await expect(repo.save(org2)).rejects.toThrow(OrganisationAlreadyExistsError);
+  });
+
   it('findBySlug returns matching org', async () => {
     const org = OrganisationBuilder.create().withSlug('acme').build();
     await repo.insert(org);
